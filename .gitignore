@@ -1,0 +1,75 @@
+####################################
+# .NET / Visual Studio
+####################################
+bin/
+obj/
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+####################################
+# Build / publish outputs
+####################################
+**/bin/
+**/obj/
+publish/
+artifacts/
+
+####################################
+# Rider / VS Code
+####################################
+.idea/
+.vscode/
+*.code-workspace
+
+####################################
+# OS
+####################################
+.DS_Store
+Thumbs.db
+
+####################################
+# Logs
+####################################
+*.log
+
+####################################
+# Generated output (IMPORTANT)
+####################################
+output/
+generated/
+dist/
+out/
+
+####################################
+# Temporary / scratch
+####################################
+temp/
+tmp/
+
+####################################
+# Coverage / test
+####################################
+TestResults/
+coverage/
+coverage.xml
+
+####################################
+# Optional: ignore generated solutions
+# Uncomment if you NEVER want generated code tracked
+####################################
+# *.sln
+# **/*.csproj
+
+####################################
+# Optional: ignore user-specific YAML overrides
+####################################
+*.local.yaml
+*.local.yml
+
+####################################
+# Local development context
+####################################
+.local/
