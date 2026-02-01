@@ -1,0 +1,4 @@
+﻿database:
+  provider: "sqlserver"
+  connectionString: "Server=.;Database=MyAppDb;Trusted_Connection=True;"
+  migrations: true

@@ -1,0 +1,73 @@
+﻿entities:
+  - name: Order
+    description: Represents a customer order within the system.
+    namespace: MyApp.Business.Models
+    baseClass: EntityBase
+    #tableName: Orders                # Optional, for future DB mappings
+
+    # -------------------------------------------------------------------
+    # Generation options (skeletons only, no behavior)
+    # -------------------------------------------------------------------
+    #generate:
+    #  repository: { generate: true, interface: true, methods: [get, getById, create, update, delete] }
+    #  service:    { generate: true, interface: true }
+    #  dto:        { generate: true }
+
+    # -------------------------------------------------------------------
+    # Properties (define business entity fields)
+    # -------------------------------------------------------------------
+    #properties:
+    #  - { name: Id, type: Guid, primaryKey: true }
+    #  - { name: CustomerId, type: Guid, required: true }
+    #  - { name: Total, type: decimal, required: true }
+    #  - { name: Status, type: string, required: true, default: "Pending" }
+
+    # -------------------------------------------------------------------
+    # DTO definitions (explicit exposure)
+    # -------------------------------------------------------------------
+    dtos:
+      - name: OrderDto
+        description: DTO used for reading order data.
+        properties:
+          - { name: Id, type: Guid }
+          - { name: Total, type: decimal }
+          - { name: Status, type: string }
+
+      - name: CreateOrderDto
+        description: DTO for creating new orders.
+        properties:
+          - { name: CustomerId, type: Guid }
+          - { name: Total, type: decimal }
+
+    # -------------------------------------------------------------------
+    # Controller definitions (Api layer)
+    # -------------------------------------------------------------------
+    controllers:
+      - name: Orders
+        route: api/orders
+        #ctorParams: [ { type: IOrderService, name: _service }, { type: IMapper, name: _mapper } ]
+        methods: [
+          { name: GetAll, verb: HttpGet, returns: List<OrderDto>, summary: "Get all orders." },
+          { name: GetById, verb: HttpGet, route: "{id}", returns: OrderDto, summary: "Get an order by Id.",
+            params: [
+              { name: id, type: Guid, source: FromRoute, isMandatory: true }
+            ]
+          },
+          { name: Create, verb: HttpPost, returns: OrderDto, summary: "Create a new order.",
+            params: [
+              { name: order, type: CreateOrderDto, source: FromBody }
+            ]
+          },
+          { name: Update, verb: HttpPut, route: "{id}", summary: "Update an order.", returns: OrderDto,
+            params: [
+              { name: id, type: Guid, source: FromRoute },
+              { name: order, type: OrderDto, source: FromBody }
+            ]
+          },
+          { name: Delete, verb: HttpDelete, route: "{id}", returns: Task, summary: "Delete an order by Id.",
+            params: [
+              { name: id, type: Guid, source: FromRoute }
+            ]
+          },
+          { name: GetLatest, verb: HttpGet, route: "latest", returns: List<OrderDto>, summary: "Get the most recent orders." }
+        ]

@@ -1,0 +1,13 @@
+﻿project:
+  targetFramework: net8.0
+
+layers:
+  api: true
+  business: true
+  data: false
+  integrations: false
+
+includes:
+  #- "*.data.miru.yaml"
+  - "*.entity.miru.yaml"
+  #- "*.integration.miru.yaml"
